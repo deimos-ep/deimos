@@ -56,7 +56,7 @@ lobby.lobby_settings = {
 }
 
 lobby.Render = function()
-    lobby.window = gui_util.CreateWindow("root@kali: /terminal/music")
+    lobby.window = gui_util.CreateWindow("root@kali: /terminal/lobby")
     lobby.window.Position = UDim2.fromScale(0.26, 0.509)
     gui_util.MakeWindowDraggable(lobby.window)
     local content_holder = gui_util.AddContentHolder(lobby.window)
