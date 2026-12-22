@@ -1984,53 +1984,6 @@ cmds_mgr.cmds = {
         end
     },
     {
-        name = "disarm",
-        desc = "disarm\n\ncall: stealwep <npc_group: text>+\ncommand type: switch, visible, irreversible\n\ndescription: removes weapons from npcs of specified group(s) who aren't holding weapons at the moment. Reuse disables this feature, but doesn't return weapons to those npcs from whom they were removed.",
-        usage_example = "disarm g e\ndisarm all",
-        checks = {
-            required_funcs = {debug, debug.getupvalue, getsenv},
-            req_place_type = "mission",
-            sp_allowed = true,
-            args = {
-                [1] = {name = "npc_group", required = true, type = "text", multiple = true, tip_gen = function(_)
-                    return {"g", "s", "all", "e", "a"}
-                end}
-            },
-            af_compatible = true,
-        },
-        requires_char = true,
-        func = function(is_enabled, _, ...)
-            if is_enabled == true then
-                local function internal(data)
-                    while data.weapon.Value ~= nil and data.weapon.Value.Parent ~= nil do
-                        GetRemote("AuthItemMove"):InvokeServer(data.weapon.Value, data.weapon.Value.Parent, nil)
-                        task.wait(0.05)
-                    end
-                end
-
-                for _, group in ipairs({...}) do
-                    if group == "c" then continue end
-                    local group_npcs = npc_mgr.aliases[group]
-                    if group_npcs == nil then continue end
-                    table.insert(cache.disarm, group_npcs)
-                    for _, data in pairs(group_npcs) do
-                        if data.weapon.Value == nil then
-                            data.weapon:GetPropertyChangedSignal("Value"):Connect(function()
-                                if data.weapon.Value ~= nil then
-                                    task.spawn(internal, data)
-                                end
-                            end)
-                        else
-                            task.spawn(internal, data)
-                        end
-                    end
-                end
-            else
-                cache.disarm = {}
-            end
-        end
-    },
-    {
         name = "invtrap",
         desc = "invtrap\n\ncall: invtrap <player_name: text> <item_name: text>?\ncommand type: one time, visible, irreversible\n\ndescription: breaks the victim's inventory in such a way that when it opens it, it won't be able to close it and, accordingly, won't be able to move. This command requires an item. First, it searches for items in the victim's inventory, and if none are found, it takes an item with the name specified in <item_name> from your character's inventory.",
         usage_example = "invtrap averydumbcheese microcam\ninvtrap averydumbcheese thermitecan\ninvtrap averydumbcheese",
