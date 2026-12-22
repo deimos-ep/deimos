@@ -21,6 +21,11 @@ local config = require("../modules/config")
 local scr_settings = require("../modules/scr_settings")
 scr_settings.Render()
 
+task.spawn(function()
+    local loadout = require("../modules/loadout")
+    loadout.Init()
+end)
+
 if places.place_group == "mission" then
     task.spawn(function()
         local esp_mgr = require("../modules/esp_mgr")
