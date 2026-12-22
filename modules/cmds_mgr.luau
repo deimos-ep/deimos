@@ -2099,54 +2099,6 @@ cmds_mgr.cmds = {
         end
     },
     {
-        name = "stealnpcwep",
-        desc = "stealnpcwep\n\ncall: stealnpcwep <wep_name: text> <amount: number>\ncommand type: one time, visible, irreversible\n\ndescription: steals the weapons in the specified amount from npcs of the specified group(s). Names of weapons that can be stolen: 870 MCS, CZ75, F57, MP7, RFB-C, Raven, S97Shield, Sawblade, SwatSniper, UP9Shield.",
-        usage_example = "stealnpcwep SwatSniper 25 all\nstealnpcwep CZ75 50 g w s",
-        checks = {
-            required_funcs = {debug, debug.getupvalue, getsenv},
-            req_place_type = "mission",
-            sp_allowed = true,
-            args = {
-                [1] = {name = "wep_name", required = true, type = "text", tip_gen = function(_)
-                    return {"all", "870_MCS", "CZ75", "F57", "MP7", "RFB-C", "Raven", "S97Shield", "Sawblade", "SwatSniper", "UP9Shield"}
-                end},
-                [2] = {name = "amount", required = true, type = "number"},
-                [3] = {name = "npc_group", required = true, type = "text", multiple = true, tip_gen = function(_)
-                    return {"w", "g", "s", "c", "all", "e", "a"}
-                end}
-            },
-        },
-        requires_char = true,
-        af_compatible = false,
-        func = function(_, wep_name, amount, ...)
-            amount = tonumber(amount) or 1
-            wep_name = string.lower(wep_name)
-            wep_name = string.gsub(wep_name, "_", " ")
-
-            for _, group in ipairs({...}) do
-                local group_npcs = npc_mgr.aliases[group]
-                if group_npcs == nil then continue end
-                for _, data in pairs(group_npcs) do
-                    if data.status == nil or data.status:FindFirstChild("Weapons") == nil then continue end
-                    if wep_name == "all" then
-                        for _, weapon in ipairs(data.status.Weapons:GetChildren()) do
-                            GetRemote("AuthItemMove"):InvokeServer(weapon, weapon.Parent, GroundWeps, 0)
-                            amount -= 1
-                            if amount == 0 then return end
-                        end 
-                    else
-                        for _, weapon in ipairs(data.status.Weapons:GetChildren()) do
-                            if weapon.Name:lower() ~= wep_name then continue end
-                            GetRemote("AuthItemMove"):InvokeServer(weapon, weapon.Parent, GroundWeps, 0)
-                            amount -= 1
-                            if amount == 0 then return end
-                        end
-                    end
-                end
-            end
-        end
-    },
-    {
         name = "setdiff",
         desc = "setdiff\n\ncall: setdiff <difficulty: number>\ncommand type: one time, visible, irreversible\n\ndescription: if you got to the mission using the teleport model with difficulty 0 or created a lobby using the lobby module with difficulty 0, the game won't know which difficulty to use, and this command sets the desired difficulty.",
         usage_example = "setdiff 1\nsetdiff 5",
