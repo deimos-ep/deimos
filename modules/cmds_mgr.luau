@@ -356,6 +356,7 @@ cmds_mgr.cmds = {
             if is_enabled == true then
                 mode = tonumber(mode)
                 for npc, data in pairs(npc_mgr.npcs_data.all.npcs) do
+                    if data.team == "allies" then continue end
                     if mode == 2 then
                         cache.killaura_mode = 2
                         if data.team == "enemies" then

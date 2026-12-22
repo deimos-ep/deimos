@@ -342,7 +342,7 @@ npc_mgr.PostProcess = function(npc, team, data, sort)
         
         npc_mgr.AssignTeam(npc, team, data)
 
-        if cache.flags.killaura == true then 
+        if team ~= "allies" and cache.flags.killaura == true then 
             if cache.killaura_mode == 2 then
                 while data and data.humanoid and data.humanoid.Health > 0 do
                     tools.SimulateKnifeHit(data.humanoid, data.hrp, 1000)
