@@ -87,5 +87,5 @@ queueonteleport([[loadstring(game:HttpGet("https://raw.githubusercontent.com/dei
 
 local end_time = tools.RoundNumber(tick() - start_time, 4)
 
-print("Deimos v2.0.0 successfully loaded in ~"..tostring(end_time).."s ("..tostring(tools.RoundNumber(end_time * 1000)).."ms)")
+print("Deimos v2.0.3 successfully loaded in ~"..tostring(end_time).."s ("..tostring(tools.RoundNumber(end_time * 1000)).."ms)")
 

@@ -2062,7 +2062,7 @@ cmds_mgr.cmds = {
             af_compatible = true,
         },
         func = function()
-            return "Deimos v2.0.2"
+            return "Deimos v2.0.3"
         end
     },
     {
