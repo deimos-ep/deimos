@@ -1922,68 +1922,6 @@ cmds_mgr.cmds = {
         end
     },
     {
-        name = "dropitem",
-        desc = "dropitem\n\ncall: dropitem <player_name: text> <item_name: text> <quantity: number?>\ncommand type: one time, visible, reversible\n\ndescription: throws to the ground the specified items in the specified amount from the victim's inventory. If <item_name> = \"all\", then all items will be thrown out from victim's inventory.",
-        usage_example = "dropitem averydumbcheese microcam 6\ndropitem averydumbcheese all",
-        checks = {
-            required_funcs = {debug, debug.getupvalue, getsenv},
-            req_place_type = "mission",
-            args = {
-                [1] = {name = "player_name", required = true, type = "text", tip_gen = function(_)
-                    local players = {}
-
-                    for _, player in ipairs(Players:GetPlayers()) do
-                        if player.Name ~= LocalPlayer.Name then
-                            table.insert(
-                                players,
-                                player.Name == player.DisplayName and player.Name or player.Name.." ("..player.DisplayName..")"
-                            )
-                        end
-                    end
-
-                    return players
-                end},
-                [2] = {name = "item_name", required = true, type = "text", tip_gen = function(args)
-                    local items = {}
-
-                    local player_data = tools.PlayerDataByName(args[1])
-                    if player_data == nil then return nil end
-
-                    table.insert(items, "all")
-
-                    for _, tool in ipairs(player_data.tools:GetDescendants()) do
-                        if tool:FindFirstChild("ExpectedLoc") ~= nil then
-                            table.insert(items, tool.Name)
-                        end
-                    end
-
-                    return items
-                end},
-                [3] = {name = "quantity", required = false, type = "number"},
-            },
-        },
-        requires_char = true,
-        af_compatible = true,
-        func = function(_, player_name, item_name, quantity)
-            quantity = tonumber(quantity) or 1
-            item_name = string.lower(item_name)
-            if item_name == "all" then quantity = 666 end
-
-            local data = tools.PlayerDataByName(player_name)
-            if not data then return "dropitem: make sure that you have entered the player's name correctly." end
-
-            for _, obj in ipairs(data.tools:GetDescendants()) do
-                if obj:FindFirstChild("Location") == nil or (item_name ~= "all" and obj.Name:lower() ~= item_name) then continue end
-
-                GetRemote("AuthItemMove"):InvokeServer(obj, obj.Parent, GroundItems, 0)
-                
-                quantity -= 1
-
-                if quantity == 0 then break end
-            end
-        end
-    },
-    {
         name = "setdiff",
         desc = "setdiff\n\ncall: setdiff <difficulty: number>\ncommand type: one time, visible, irreversible\n\ndescription: if you got to the mission using the teleport model with difficulty 0 or created a lobby using the lobby module with difficulty 0, the game won't know which difficulty to use, and this command sets the desired difficulty.",
         usage_example = "setdiff 1\nsetdiff 5",
